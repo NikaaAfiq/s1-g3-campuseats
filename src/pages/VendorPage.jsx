@@ -15,6 +15,7 @@ function VendorPage() {
   // Each cart line must know its vendor, so orders can split per vendor
    const items = menu.map((item) => ({ 
     ...item, 
+    vendorId: vendor.id,
     vendorOwnerUid: vendor.ownerUid ?? null,
     vendorName: vendor.name }))
 

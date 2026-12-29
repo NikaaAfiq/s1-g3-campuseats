@@ -4,7 +4,7 @@ Live:
 | Matric  | Role       | Shop                  | Feature           | Branch   | Folder |
 |---------|------------|-----------------------|-------------------|----------|--------|
 | 2413631 | Setup Lead | Ayam Gepuk Top Global | Queue estimator   | 2413631  | ---    |
-| 2412251 | Member     | ---                   | ---               | ---      | ---    |
+| 2412251 | Member     | Fateh Eatery          | Favourites        | 2412251  | ---    |
 | 2414121 | Member     | ShaqNomNom            | ---               | 2414121  | ---    |
 | 2415975 | Member     | Selera Melayu         | Ramadan pre-order | 2415975  | ---    |
 | 2419961 | Member     | ---                   | ---               | ---      | ---    |

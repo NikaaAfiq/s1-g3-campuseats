@@ -30,6 +30,7 @@ function Header() {
           <>
             <span className="user-name">Hi, {user.displayName || user.email}</span>
             <button type="button" className="link" onClick={handleLogout}>Log out</button>
+            <NavLink to="/favourites">Favourites</NavLink>
           </>
         ) : (
           <NavLink to="/login">Log in</NavLink>

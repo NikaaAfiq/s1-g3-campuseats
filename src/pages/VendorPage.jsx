@@ -6,14 +6,17 @@ import { Loading, ErrorMessage } from '../components/Status.jsx'
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
   const { id } = useParams()
- const { vendor, menu, loading, error } = useVendor(id)
+  const { vendor, menu, loading, error } = useVendor(id)
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={ () => window.location.reload()} />
   if (!vendor) return <p>Vendor Not Found. <Link to="/">Back To Vendors List</Link></p>
 
   // Each cart line must know its vendor, so orders can split per vendor
-   const items = menu.map((item) => ({ ...item, vendorId: vendor.id, vendorName: vendor.name }))
+   const items = menu.map((item) => ({ 
+    ...item, 
+    vendorOwnerUid: vendor.ownerUid ?? null,
+    vendorName: vendor.name }))
 
   return (
     <section>

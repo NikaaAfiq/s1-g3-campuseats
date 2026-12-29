@@ -38,6 +38,7 @@ export async function placeOrders(user, cart, details) {
       total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
       status: "Received",
       createdAt: serverTimestamp(),
+      vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
     });
   }
   await batch.commit();
@@ -61,6 +62,8 @@ export function subscribeToMyOrders(uid, onData, onError) {
   );
 }
 
+export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
+
 // Update: Change ONE field. the other fields of the order stay as they are
 export async function changePickupTime(orderId, pickupTime) {
   await updateDoc(doc(db, "orders", orderId), { pickupTime });
@@ -69,3 +72,10 @@ export async function changePickupTime(orderId, pickupTime) {
 export async function cancelOrder(orderId) {
   await updateDoc(doc(db, "orders", orderId), { status: "Cancelled" });
 }
+
+export function subscribeToVendorOrders(ownerUid, onData, onError) {
+  const q = query(collection(db, 'orders'), where('vendorOwnerUid', '==', ownerUid))
+  return onSnapshot(q, (s) => onData(s.docs.map((d) => ({ id: d.id, ...d.data() }))), onError)
+}
+
+export const updateOrderStatus = (orderId, status) => updateDoc(doc(db, 'orders', orderId), { status })

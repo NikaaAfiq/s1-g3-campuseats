@@ -269,5 +269,30 @@
         "popular": false
       }
     ]
+  },
+    {
+    "id": "2412251-Fateh-Eatery",
+    "name": "Fateh Eatery",
+    "location": "Mahallah Bilal, Block G",
+    "openHours": "8:00 am - 11:00 pm",
+    "isOpen": true,
+    "menu": [
+      { "id": "2412251-m1", "name": "Chicken Chop","description": "Generously sized piece of chicken coated with spiced flour, covered in signature special sauce" ,
+       "price": 7.5, "category": "Main", "available": true,  "popular": true  },
+      { "id": "2412251-m2", "name": "Nasi Goreng USA", "description":"Fried rice with shrimps, squids, and chickens" ,
+       "price": 6, "category": "Main", "popular": false, "available": false },
+      { "id": "2412251-m3", "name": "Smash Burger", "description": "Smoked smash burger, cooked to perfection, topped with lettuce, onion, pickles (if you want them), and our signature burger sauce. Chicken or beef? You choose",
+      "price": 6.5, "category": "Main", "popular": true, "available": true  },
+      { "id": "2412251-m4", "name": "Float Soda", "description":"Soda with vanilla ice cream",
+       "price": 3.5, "category": "Drinks", "popular": false, "available": true  },
+      { "id": "2412251-m5", "name": "Iced Choco Drink", "description": "Chocolate drink with enough sweetness to satisfy your urge",
+      "price": 3, "category": "Drinks", "popular": true, "available": false },
+      { "id": "2412251-m6", "name": "Iced Tea", "description": "Sweetened black tea, simple and refreshing",
+      "price": 2, "category": "Drinks", "popular": false, "available": false },
+      { "id": "2412251-m7", "name": "Pisang Goreng Cheese", "description": "A classic Malaysian snack, crispy flour on the outside and soft, smooth banana on the inside, topped with sauce of your choosing. Default sauce is cheese",
+      "price": 7.5, "category": "Desserts", "popular": true, "available": true  },
+      { "id": "2412251-m8", "name": "Cheese Cake", "description": "Soft, smooth, and buttery cheese cake",
+      "price": 7, "category": "Desserts", "popular": false, "available": true }
+    ]
   }
 ]

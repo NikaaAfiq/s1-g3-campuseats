@@ -118,3 +118,13 @@ wrap; }
   align-items: center; margin-top: 0.6rem; }
 .order-actions input { width: auto; }
 .btn-small { padding: 0.3rem 0.8rem; font-size: 0.85rem; }
+
+/*Photo wrapping*/
+.photo {
+  width: 100%;
+  height: 140px;          /* match your .thumb height, adjust as needed */
+  object-fit: cover;      /* crops instead of stretching/squishing */
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 0.5rem;
+}

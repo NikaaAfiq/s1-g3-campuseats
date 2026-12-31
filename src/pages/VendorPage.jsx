@@ -1,15 +1,18 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { useVendor } from "../hooks/useVendor.js";
 import { useAuth } from "../hooks/useAuth.js";
 import MenuList from "../components/MenuList.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
 import { ReviewsPanel } from "../features/reviews";
+import { AllergenFilterBar, filterMenu } from "../features/allergens";
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
   const { id } = useParams();
   const { vendor, menu, loading, error } = useVendor(id);
   const { user } = useAuth();
+  const [filters, setFilters] = useState({ halalOnly: false, avoid: [] });
 
   if (loading) return <Loading />;
   if (error)
@@ -31,6 +34,8 @@ function VendorPage() {
     vendorName: vendor.name,
   }));
 
+  const shown = filterMenu(items, filters);
+
   return (
     <section>
       <p>
@@ -40,7 +45,12 @@ function VendorPage() {
       <p className="muted">
         {vendor.location} · {vendor.openHours}
       </p>
-      <MenuList items={items} />
+      <AllergenFilterBar items={items} filters={filters} onChange={setFilters} />
+      {shown.length === 0 && items.length > 0 ? (
+        <p className="muted">No dishes match your filter.</p>
+      ) : (
+        <MenuList items={shown} />
+      )}
       <ReviewsPanel shopId={vendor.id} user={user} />
     </section>
   );

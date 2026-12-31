@@ -389,17 +389,17 @@ a.card:hover {
   gap: 0.35rem;
   margin: 0.4rem 0;
 }
-.badge {
+.allergen-badges .badge {
   padding: 0.1rem 0.55rem;
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
 }
-.badge-halal {
+.allergen-badges .badge-halal {
   background: #e3f7e8;
   color: #1b7a3a;
 }
-.badge-allergen {
+.allergen-badges .badge-allergen {
   background: #fff7e0;
   color: #5c4300;
 }

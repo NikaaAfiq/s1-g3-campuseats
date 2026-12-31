@@ -1,5 +1,6 @@
 import { memo } from 'react'
 import { useFavourites } from '../hooks/useFavourites.js'
+import { AllergenBadges } from '../features/allergens'
 
 // MenuItemCard gets one item through props and reports clicks upward through onAdd.
 function MenuItemCard({ item, onAdd }) {
@@ -22,6 +23,7 @@ function MenuItemCard({ item, onAdd }) {
       <p className="tag">{item.category}</p>
       <h3>{item.name}</h3>
       <p className="muted">{item.description}</p>
+      <AllergenBadges item={item} />
       <p className="price">RM {item.price.toFixed(2)}</p>
       <button 
         type="button"

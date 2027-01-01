@@ -1,18 +1,18 @@
-import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { useVendor } from "../hooks/useVendor.js";
 import { useAuth } from "../hooks/useAuth.js";
 import MenuList from "../components/MenuList.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
 import { ReviewsPanel } from "../features/reviews";
-import { AllergenFilterBar, filterMenu } from "../features/allergens";
+import { AllergenFilterBar } from "../features/allergens";
+import { useAllergenMenu } from "../features/allergens/useAllergenMenu.js";
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
   const { id } = useParams();
-  const { vendor, menu, loading, error } = useVendor(id);
+  const { vendor, loading, error } = useVendor(id);
   const { user } = useAuth();
-  const [filters, setFilters] = useState({ halalOnly: false, avoid: [] });
+  const { menu, shown, filters, setFilters } = useAllergenMenu(id);
 
   if (loading) return <Loading />;
   if (error)
@@ -27,14 +27,14 @@ function VendorPage() {
     );
 
   // Each cart line must know its vendor, so orders can split per vendor
-  const items = menu.map((item) => ({
+  const withVendor = (item) => ({
     ...item,
     vendorId: vendor.id,
     vendorOwnerUid: vendor.ownerUid ?? null,
     vendorName: vendor.name,
-  }));
-
-  const shown = filterMenu(items, filters);
+  });
+  const items = menu.map(withVendor);
+  const shownItems = shown.map(withVendor);
 
   return (
     <section>
@@ -46,10 +46,10 @@ function VendorPage() {
         {vendor.location} · {vendor.openHours}
       </p>
       <AllergenFilterBar items={items} filters={filters} onChange={setFilters} />
-      {shown.length === 0 && items.length > 0 ? (
+      {shownItems.length === 0 && items.length > 0 ? (
         <p className="muted">No dishes match your filter.</p>
       ) : (
-        <MenuList items={shown} />
+        <MenuList items={shownItems} />
       )}
       <ReviewsPanel shopId={vendor.id} user={user} />
     </section>

@@ -1,4 +1,5 @@
-// Feature: allergen and halal info | Matric: 2419961
+// Feature: Allergen and halal info
+// Owner: 2419961
 import { doc, updateDoc } from 'firebase/firestore'
 import { db } from '../../firebase.js'
 

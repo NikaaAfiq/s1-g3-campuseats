@@ -1,4 +1,5 @@
-// Feature: allergen and halal info | Matric: 2419961
+// Feature: Allergen and halal info
+// Owner: 2419961
 export const ALLERGENS = ['peanuts', 'egg', 'dairy', 'gluten', 'fish', 'shellfish', 'soy']
 
 export function filterMenu(items, { halalOnly = false, avoid = [] } = {}) {

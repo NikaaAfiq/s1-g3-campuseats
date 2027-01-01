@@ -1,4 +1,5 @@
-// Feature: allergen and halal info | Matric: 2419961
+// Feature: Allergen and halal info
+// Owner: 2419961
 export function AllergenBadges({ item }) {
   const allergens = item.allergens ?? []
   if (!item.halal && allergens.length === 0) return null

@@ -1,4 +1,5 @@
-// Feature: allergen and halal info | Matric: 2419961
+// Feature: Allergen and halal info
+// Owner: 2419961
 import { useState } from 'react'
 import { AllergenFields } from './AllergenFields.jsx'
 import { setItemInfo } from './service.js'

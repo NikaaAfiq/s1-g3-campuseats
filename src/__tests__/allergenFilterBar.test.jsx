@@ -1,3 +1,5 @@
+// Feature: Allergen and halal info
+// Owner: 2419961
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'

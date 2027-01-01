@@ -1,4 +1,5 @@
-// Feature: allergen and halal info | Matric: 2419961
+// Feature: Allergen and halal info
+// Owner: 2419961
 import { ALLERGENS, hasAllergenInfo } from './filters.js'
 
 export function AllergenFilterBar({ items, filters, onChange }) {

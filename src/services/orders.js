@@ -12,7 +12,7 @@ import {
 import { db } from "../firebase.js";
 
 // one order per vendor in the cart, all in a single batch
-export async function placeOrders(user, cart, details) {
+export function placeOrders(user, cart, details) {
   const byVendor = new Map();
   for (const line of cart) {
     const lines = byVendor.get(line.item.vendorId) ?? [];
@@ -41,22 +41,27 @@ export async function placeOrders(user, cart, details) {
       vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
     });
   }
-  await batch.commit();
+  return batch.commit();
 }
 
 export function subscribeToMyOrders(uid, onData, onError) {
   const q = query(collection(db, "orders"), where("studentUid", "==", uid));
   return onSnapshot(
     q,
+    { includeMetadataChanges: true },
     (snapshot) => {
-      const orders = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      const orders = snapshot.docs.map((d) => ({
+        id: d.id,
+        ...d.data(),
+        pending: d.metadata.hasPendingWrites,
+      }));
       // newest first; sorted here because where() + orderBy() on another field needs an index
       orders.sort(
         (a, b) =>
           (b.createdAt?.toMillis?.() ?? Date.now()) -
           (a.createdAt?.toMillis?.() ?? Date.now()),
       );
-      onData(orders);
+      onData(orders, snapshot.metadata.fromCache);
     },
     onError,
   );

@@ -5,15 +5,23 @@ import { useAuth } from '../hooks/useAuth.js'
 import CartItem from '../components/CartItem.jsx'
 import CheckoutForm from '../components/CheckoutForm.jsx'
 import { placeOrders } from '../services/orders.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 
 function CartPage() {
   const { cart, total, changeQty, removeFromCart, clearCart } = useCart()
   const { user } = useAuth()
   const [error, setError] = useState('')
   const navigate = useNavigate()
+  const online = useOnlineStatus()
 
   async function handlePlaceOrder(details) {
     setError('')
+    if (!online) {
+      placeOrders(user, cart, details).catch((err) => console.error('Not sent:', err))
+      clearCart()
+      navigate('/orders')
+      return
+    }
     try {
       await placeOrders(user, cart, details)
       clearCart()

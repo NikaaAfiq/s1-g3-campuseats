@@ -466,3 +466,7 @@ a.card:hover {
   margin-top: 0.5rem;
   flex-basis: 100%;
 }
+.allergen-editor .link {
+  color: var(--green);
+  text-decoration: underline;
+}

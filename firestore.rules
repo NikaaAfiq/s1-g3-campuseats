@@ -30,6 +30,7 @@ service cloud.firestore {
                 && request.resource.data.approved == resource.data.approved
                 && request.resource.data.ownerUid == resource.data.ownerUid);
             allow delete: if isAdmin();
+            // ── Feature: Allergen and halal info · owner 2419961 ──
             match /menu/{itemId} {
                 allow read: if true;
                 allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);

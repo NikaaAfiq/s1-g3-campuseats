@@ -7,4 +7,4 @@ Live:
 | 2412251 | Member     | Fateh Eatery          | Favourites        | 2412251  | ---    |
 | 2414121 | Member     | ShaqNomNom            | Reviews           | 2414121  | ---    |
 | 2415975 | Member     | Selera Melayu         | Ramadan pre-order | 2415975  | ---    |
-| 2419961 | Member     | ---                   | ---               | ---      | ---    |
+| 2419961 | Member     | Kafe Mahallah Zubair  | Allergen and halal info | feature-allergen-halal | src/features/allergens |

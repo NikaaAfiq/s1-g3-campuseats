@@ -302,14 +302,14 @@
     "openHours": "7:00 am - 10:00 pm",
     "isOpen": true,
     "menu": [
-      { "id": "2419961-m1", "name": "Nasi Lemak Ayam", "price": 7.5, "category": "Rice", "popular": true, "available": true },
-      { "id": "2419961-m2", "name": "Nasi Goreng Kampung", "price": 6.5, "category": "Rice", "popular": false, "available": true },
-      { "id": "2419961-m3", "name": "Nasi Ayam Penyet", "price": 9, "category": "Rice", "popular": true, "available": true },
-      { "id": "2419961-m4", "name": "Mee Goreng", "price": 6, "category": "Noodles", "popular": true, "available": true },
-      { "id": "2419961-m5", "name": "Maggi Goreng", "price": 5.5, "category": "Noodles", "popular": false, "available": true },
-      { "id": "2419961-m6", "name": "Teh Tarik", "price": 2.5, "category": "Drinks", "popular": true, "available": true },
-      { "id": "2419961-m7", "name": "Air Bandung", "price": 3, "category": "Drinks", "popular": false, "available": true },
-      { "id": "2419961-m8", "name": "Milo Ais", "price": 2.5, "category": "Drinks", "popular": false, "available": true }
+      { "id": "2419961-m1", "name": "Nasi Lemak Ayam", "price": 7.5, "category": "Rice", "popular": true, "available": true, "halal": true, "allergens": ["peanuts", "fish", "shellfish"] },
+      { "id": "2419961-m2", "name": "Nasi Goreng Kampung", "price": 6.5, "category": "Rice", "popular": false, "available": true, "halal": true, "allergens": ["egg", "fish", "shellfish", "soy"] },
+      { "id": "2419961-m3", "name": "Nasi Ayam Penyet", "price": 9, "category": "Rice", "popular": true, "available": true, "halal": true, "allergens": ["shellfish", "soy"] },
+      { "id": "2419961-m4", "name": "Mee Goreng", "price": 6, "category": "Noodles", "popular": true, "available": true, "halal": true, "allergens": ["gluten", "egg", "soy", "shellfish"] },
+      { "id": "2419961-m5", "name": "Maggi Goreng", "price": 5.5, "category": "Noodles", "popular": false, "available": true, "halal": true, "allergens": ["gluten", "egg", "soy"] },
+      { "id": "2419961-m6", "name": "Teh Tarik", "price": 2.5, "category": "Drinks", "popular": true, "available": true, "halal": true, "allergens": ["dairy"] },
+      { "id": "2419961-m7", "name": "Air Bandung", "price": 3, "category": "Drinks", "popular": false, "available": true, "halal": true, "allergens": ["dairy"] },
+      { "id": "2419961-m8", "name": "Milo Ais", "price": 2.5, "category": "Drinks", "popular": false, "available": true, "halal": true, "allergens": ["dairy", "gluten"] }
     ]
   }
 ]

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useSubscription } from '../hooks/useSubscription.js'
 import { AllergenFields } from '../features/allergens'
+import { AllergenEditor } from '../features/allergens/AllergenEditor.jsx'
 import { subscribeToMenu, addMenuItem, setItemAvailable, deleteMenuItem } from '../services/vendors.js'
 
 const EMPTY = { name: '', description: '', price: '', category: '', photoUrl: '' }
@@ -30,6 +31,7 @@ function MenuManager({ vendorId }) {
                         <p className="cart-name">{item.name} · RM {Number(item.price).toFixed(2)}</p>
                         <label><input type="checkbox" checked={item.available}
                             onChange={(e) => setItemAvailable(vendorId, item.id, e.target.checked)} /> Available</label>
+                        <AllergenEditor vendorId={vendorId} item={item} />
                         <button type="button" className="link danger" onClick={() => deleteMenuItem(vendorId, item.id)}>Delete</button>
                     </li>
                 ))}
